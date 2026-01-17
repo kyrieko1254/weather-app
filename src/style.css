@@ -12,6 +12,20 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  transition: background 0.5s ease;
+}
+
+/* 날씨 상태별 배경색 */
+body.weather-clear {
+  background: linear-gradient(135deg, #56ccf2 0%, #2f80ed 100%);
+}
+
+body.weather-clouds {
+  background: linear-gradient(135deg, #bdc3c7 0%, #7f8c8d 100%);
+}
+
+body.weather-rain {
+  background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
 }
 
 .container {
@@ -74,39 +88,58 @@ h1 {
   background: #f8f9fa;
   border-radius: 15px;
   padding: 25px;
+  text-align: center;
 }
 
 .city-name {
-  text-align: center;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
   color: #333;
+  margin-bottom: 15px;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.temperature {
+  font-size: 64px;
+  font-weight: 700;
+  color: #333;
+}
+
+.weather-status {
+  font-size: 20px;
+  color: #666;
   margin-bottom: 20px;
-  padding-bottom: 15px;
+  padding-bottom: 20px;
   border-bottom: 2px solid #e0e0e0;
 }
 
-.weather-info {
+.weather-details {
+  display: flex;
+  justify-content: center;
+}
+
+.detail-item {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-}
-
-.weather-item {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
+  gap: 5px;
 }
 
-.weather-item .label {
-  color: #666;
-  font-size: 16px;
+.detail-item .label {
+  color: #999;
+  font-size: 14px;
 }
 
-.weather-item .value {
+.detail-item .value {
   color: #333;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
 }
 

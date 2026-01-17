@@ -29,12 +29,32 @@ async function fetchWeather(city) {
   }
 }
 
+// 날씨 상태에 따른 배경색 변경
+function updateBackground(weatherMain) {
+  // 기존 날씨 클래스 제거
+  document.body.classList.remove('weather-clear', 'weather-clouds', 'weather-rain');
+
+  // 날씨 상태에 따라 클래스 추가
+  if (weatherMain === 'Clear') {
+    document.body.classList.add('weather-clear');
+  } else if (weatherMain === 'Clouds') {
+    document.body.classList.add('weather-clouds');
+  } else if (['Rain', 'Drizzle', 'Thunderstorm'].includes(weatherMain)) {
+    document.body.classList.add('weather-rain');
+  }
+}
+
 // 날씨 정보 표시
 function displayWeather(data) {
+  const weatherMain = data.weather[0].main;
+
   cityName.textContent = data.name;
   temperature.textContent = `${Math.round(data.main.temp)}°C`;
   weatherStatus.textContent = data.weather[0].description;
   humidity.textContent = `${data.main.humidity}%`;
+
+  // 배경색 변경
+  updateBackground(weatherMain);
 
   weatherResult.classList.remove('hidden');
   errorMessage.classList.add('hidden');
