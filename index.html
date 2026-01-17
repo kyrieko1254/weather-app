@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>날씨 알리미</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>날씨 알리미</h1>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="도시 이름을 입력하세요"
+      >
+      <button id="searchBtn">날씨 확인</button>
+    </div>
+
+    <div id="weatherResult" class="weather-result hidden">
+      <div class="city-name" id="cityName"></div>
+      <div class="weather-info">
+        <div class="weather-item">
+          <span class="label">온도</span>
+          <span class="value" id="temperature"></span>
+        </div>
+        <div class="weather-item">
+          <span class="label">날씨</span>
+          <span class="value" id="weatherStatus"></span>
+        </div>
+        <div class="weather-item">
+          <span class="label">습도</span>
+          <span class="value" id="humidity"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="errorMessage" class="error-message hidden"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
